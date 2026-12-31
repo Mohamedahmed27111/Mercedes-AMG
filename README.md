@@ -21,10 +21,10 @@ The content — team history, driver profiles, car specifications, partner names
 
 ## Stack
 
-- React 19
+- React 19, started with Create React App
 - SCSS (custom, no UI framework)
-- AOS (Animate On Scroll) for entrance animations
 - Intersection Observer API for scroll-triggered counters and reveals
+- Jest and React Testing Library
 
 ---
 
@@ -43,15 +43,24 @@ npm run build
 
 Produces an optimised production bundle in `/build`.
 
+```bash
+npm test
+```
+
+Runs the tests.
+
+The newsletter form is a demo: it checks the address but does not send or store it.
+
 ---
 
 ## Project structure
 
 ```
 src/
-  App.jsx          — page shell and all sections
+  App.jsx          — puts the sections in order
+  App.test.jsx     — tests for the navigation, menu and form
+  components/      — one file per part of the page
   data.js          — all content (drivers, specs, stats, timeline)
-  Counter.jsx      — scroll-triggered count-up component
   hooks.js         — useReveal and useScrollEffects hooks
   main.scss        — base styles, layout, components
   media.scss       — responsive breakpoints
